@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bebace</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <aside class="menu">
+      <section class="main-content menu-content">
+        <div class="menu-left">
+          <a href="#">
+            <img class="icon" src="assets/img/icone-menu.png" alt="Menu" />
+          </a>
+          <a href="#">
+            <img class="icon" src="assets/img/lupa-preta.png" alt="Buscar" />
+          </a>
+        </div>
+
+        <h1 class="logo">
+          <a href="#"><img src="assets/img/Logo.png" alt="Logo" /></a>
+        </h1>
+
+        <div class="menu-right">
+          <a href="#">
+            <img class="icon" src="assets/img/perfil.png" alt="Perfil" />
+          </a>
+          <a href="#">
+            <img class="icon" src="assets/img/bag.png" alt="Sacola" />
+          </a>
+        </div>
+      </section>
+    </aside>
+
+    <section>
+      <div class="main-content">
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img src="assets/img/baner1.png" alt="Slide 1" />
+              <button class="btn">Conheça agora!</button>
+            </div>
+            <div class="swiper-slide">
+              <img src="assets/img/baner3.png" alt="Slide 2" />
+              <button class="btn">Ver coleção completa</button>
+            </div>
+            <div class="swiper-slide">
+              <img src="assets/img/baner2.png" alt="Slide 3" />
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categorias">
+      <div class="cat-main">
+        <h2>Categorias</h2>
+      </div>
+      <div class="categorias-scroll">
+        <div class="categoria-item">
+          <figure>
+            <img src="assets/img/banner-botas.png" alt="Botas" />
+            <figcaption>Botas</figcaption>
+          </figure>
+        </div>
+        <div class="categoria-item">
+          <figure>
+            <img src="assets/img/banner-scarpins.png" alt="Scarpins" />
+            <figcaption>Scarpins</figcaption>
+          </figure>
+        </div>
+        <div class="categoria-item">
+          <figure>
+            <img src="assets/img/banner-sapatilhas.png" alt="Sapatilhas" />
+            <figcaption>Sapatilhas</figcaption>
+          </figure>
+        </div>
+        <div class="categoria-item">
+          <figure>
+            <img src="assets/img/banner-sandalias.png" alt="Sandálias" />
+            <figcaption>Sandálias</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="banner-pequeno">
+      <img src="assets/img/banner-pequeno.png" alt="banner-pequeno" />
+    </div>
+
+    <div class="banner-grande">
+      <img src="assets/img/banner-grande.png" alt="banner-grande" />
+    </div>
+
+    <section class="produto-content">
+      <div class="lanc-mais">
+        <h2>Lançamentos</h2>
+      </div>
+      <div class="produtos-scroll">
+        <div class="produtos">
+          <div class="produto1">
+            <img src="assets/img/Card de Produto - 1.png" alt="produto1" />
+            <button class="heart-button" onclick="this.classList.toggle('clicked')">
+              <span>❤️</span>
+            </button>
+          </div>
+          <div class="produto2">
+            <img src="assets/img/Card de Produto - 2.png" alt="produto2" />
+            <button class="heart-button" onclick="this.classList.toggle('clicked')">
+              <span>❤️</span>
+            </button>
+          </div>
+          <div class="produto3">
+            <img src="assets/img/Card de Produto - 3.png" alt="produto3" />
+            <button class="heart-button" onclick="this.classList.toggle('clicked')">
+              <span>❤️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secoes-content">
+      <div class="sec-main">
+        <h2>Conheça mais!</h2>
+        <h3>Fique por dentro de tudo o que acontece na bebece</h3>
+      </div>
+      <div class="secoes">
+        <div class="secao1">
+          <img src="assets/img/Frame 22.png" alt="secao1" />
+        </div>
+        <div class="secao2">
+          <img src="assets/img/Frame 28.png" alt="secao2" />
+        </div>
+        <div class="secao3">
+          <img src="assets/img/Frame 29.png" alt="secao3" />
+        </div>
+      </div>
+    </section>
+
+    <section class="rodape-main">
+      <div class="rodape-container">
+        <div class="logo2">
+          <img src="assets/img/Logo (1).svg" alt="Logo Bebecê" />
+        </div>
+        <div class="apps">
+          <img src="assets/img/apps.png" alt="Apps" />
+        </div>
+        <div class="sobre-politicas">
+          <img src="assets/img/sobre-empresa.png" alt="Sobre a Empresa" />
+          <img src="assets/img/politicas.png" alt="Políticas" />
+        </div>
+      </div>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      const swiper = new Swiper(".swiper", {
+        loop: true,
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+      });
+      const scrollContainer = document.querySelector(".categorias-scroll");
+
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      if (scrollContainer) {
+        scrollContainer.addEventListener("mousedown", (e) => {
+          isDown = true;
+          scrollContainer.classList.add("active");
+          startX = e.pageX - scrollContainer.offsetLeft;
+          scrollLeft = scrollContainer.scrollLeft;
+        });
+
+        scrollContainer.addEventListener("mouseleave", () => {
+          isDown = false;
+          scrollContainer.classList.remove("active");
+        });
+
+        scrollContainer.addEventListener("mouseup", () => {
+          isDown = false;
+          scrollContainer.classList.remove("active");
+        });
+
+        scrollContainer.addEventListener("mousemove", (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - scrollContainer.offsetLeft;
+          const walk = (x - startX) * 1;
+          scrollContainer.scrollLeft = scrollLeft - walk;
+        });
+      }
+    </script>
+
+<script>
+  const produtosContainer = document.querySelector('.produtos-scroll');
+
+  let isDownProduto = false;
+  let startXProduto = 0;
+  let scrollLeftProduto = 0;
+
+  if (produtosContainer) {
+    produtosContainer.addEventListener('mousedown', (e) => {
+      isDownProduto = true;
+      produtosContainer.classList.add('active');
+      startXProduto = e.pageX - produtosContainer.offsetLeft;
+      scrollLeftProduto = produtosContainer.scrollLeft;
+    });
+
+    produtosContainer.addEventListener('mouseleave', () => {
+      isDownProduto = false;
+      produtosContainer.classList.remove('active');
+    });
+
+    produtosContainer.addEventListener('mouseup', () => {
+      isDownProduto = false;
+      produtosContainer.classList.remove('active');
+    });
+
+    produtosContainer.addEventListener('mousemove', (e) => {
+      if (!isDownProduto) return;
+      e.preventDefault();
+      const x = e.pageX - produtosContainer.offsetLeft;
+      const walk = (x - startXProduto) * 1;
+      produtosContainer.scrollLeft = scrollLeftProduto - walk;
+    });
+
+    produtosContainer.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      isDownProduto = true;
+      startXProduto = touch.pageX - produtosContainer.offsetLeft;
+      scrollLeftProduto = produtosContainer.scrollLeft;
+    }, { passive: true });
+
+    produtosContainer.addEventListener('touchend', () => {
+      isDownProduto = false;
+    });
+
+    produtosContainer.addEventListener('touchmove', (e) => {
+      if (!isDownProduto) return;
+      const touch = e.touches[0];
+      const x = touch.pageX - produtosContainer.offsetLeft;
+      const walk = (x - startXProduto) * 1;
+      produtosContainer.scrollLeft = scrollLeftProduto - walk;
+    }, { passive: true });
+  }
+</script>
+
+<script>
+  const secoesContainer = document.querySelector('.secoes');
+
+  let isDownSecoes = false;
+  let startXSecoes = 0;
+  let scrollLeftSecoes = 0;
+
+  if (secoesContainer) {
+    secoesContainer.addEventListener('mousedown', (e) => {
+      isDownSecoes = true;
+      secoesContainer.classList.add('active');
+      startXSecoes = e.pageX - secoesContainer.offsetLeft;
+      scrollLeftSecoes = secoesContainer.scrollLeft;
+    });
+
+    secoesContainer.addEventListener('mouseleave', () => {
+      isDownSecoes = false;
+      secoesContainer.classList.remove('active');
+    });
+
+    secoesContainer.addEventListener('mouseup', () => {
+      isDownSecoes = false;
+      secoesContainer.classList.remove('active');
+    });
+
+    secoesContainer.addEventListener('mousemove', (e) => {
+      if (!isDownSecoes) return;
+      e.preventDefault();
+      const x = e.pageX - secoesContainer.offsetLeft;
+      const walk = (x - startXSecoes) * 1;
+      secoesContainer.scrollLeft = scrollLeftSecoes - walk;
+    });
+
+    secoesContainer.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      isDownSecoes = true;
+      startXSecoes = touch.pageX - secoesContainer.offsetLeft;
+      scrollLeftSecoes = secoesContainer.scrollLeft;
+    }, { passive: true });
+
+    secoesContainer.addEventListener('touchend', () => {
+      isDownSecoes = false;
+    });
+
+    secoesContainer.addEventListener('touchmove', (e) => {
+      if (!isDownSecoes) return;
+      const touch = e.touches[0];
+      const x = touch.pageX - secoesContainer.offsetLeft;
+      const walk = (x - startXSecoes) * 1;
+      secoesContainer.scrollLeft = scrollLeftSecoes - walk;
+    }, { passive: true });
+  }
+</script>
+  </body>
+</html>
